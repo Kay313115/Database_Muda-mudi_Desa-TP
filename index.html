@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
-<title>Dashboard Absensi — Muda-Mudi Teluk Pucung</title>
+<title>Dasbhoard Absensi — Muda-Mudi Teluk Pucung</title>
 <style>
   :root {
     --bg: #f3f6f4;
@@ -123,7 +123,7 @@
   }
 
   .pass-wrap input {
-    padding-right: 44px;
+    padding-right: 56px;
   }
 
   .login-field input:focus {
@@ -197,6 +197,10 @@
   }
 
   .side {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
     width: 240px;
     flex: 0 0 240px;
     background: var(--surface);
@@ -452,7 +456,7 @@
   /* ===== FILTER BAR ===== */
   .filters {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     align-items: flex-end;
   }
@@ -461,11 +465,11 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    min-width: 135px;
+    min-width: 105px;
   }
 
   .filter-item.grow {
-    flex: 1 1 200px;
+    flex: 1 1 140px;
   }
 
   .filter-item label {
@@ -1562,7 +1566,7 @@ btnJadiRekap.addEventListener("click", async () => {
 /* ===== INISIALISASI ===== */
 if (sessionToken) {
   tampilkanDashboard();
-} else { 
+} else {
   tampilkanLayarLogin("");
 }
 
