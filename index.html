@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Dasbor Absensi — Muda-Mudi Teluk Pucung</title>
+<style>
+  :root {
+    --bg: #f3f6f4;
+    --surface: #ffffff;
+    --surface-soft: #f8faf9;
+    --border: #e2e8e4;
+    --text: #111f16;
+    --muted: #5c6b62;
+    --green: #15803d;
+    --green-dark: #0b4619;
+    --green-soft: #e8f5ec;
+    --amber-bg: #fef3c7;
+    --amber-text: #92400e;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --red-text: #991b1b;
+    --blue: #2563eb;
+    --orange: #d97706;
+    --purple: #7c3aed;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(10, 31, 22, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .is-hidden {
+    display: none !important;
+  }
+
+  /* ===== HALAMAN LOGIN ===== */
+  .login-screen {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at top right, #166534 0%, #0a1f16 55%, #07150f 100%);
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 22px;
+    padding: 30px 26px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .login-head {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .login-badge {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .login-head h1 {
+    margin: 10px 0 4px;
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .login-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .login-field {
+    margin-top: 14px;
+  }
+
+  .login-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .pass-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .login-field input {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #d5ddd8;
+    border-radius: 12px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .pass-wrap input {
+    padding-right: 44px;
+  }
+
+  .login-field input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+  }
+
+  .toggle-pass {
+    position: absolute;
+    right: 6px;
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .toggle-pass:hover {
+    background: #f1f5f2;
+    color: var(--text);
+  }
+
+  .login-error {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--red-bg);
+    color: var(--red-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .login-error:empty {
+    display: none;
+  }
+
+  .login-submit {
+    width: 100%;
+    height: 46px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(11, 70, 25, 0.25);
+    transition: filter 0.15s, transform 0.15s;
+  }
+
+  .login-submit:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .login-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  /* ===== LAYOUT DASHBOARD ===== */
+  .layout {
+    display: flex;
+    min-height: 100dvh;
+  }
+
+  .side {
+    width: 240px;
+    flex: 0 0 240px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .brand {
+    padding: 0 6px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .brand-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--text);
+  }
+
+  .logo span {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--green);
+    margin-top: 2px;
+  }
+
+  .menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 12px;
+    margin: 4px 0;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .menu button:hover {
+    background: var(--surface-soft);
+    color: var(--text);
+  }
+
+  .menu button.active {
+    background: var(--green-soft);
+    color: var(--green-dark);
+  }
+
+  .side-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  .user-chip {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .user-chip strong {
+    color: var(--text);
+  }
+
+  main {
+    flex: 1;
+    padding: 24px 28px;
+    min-width: 0;
+    max-width: 1360px;
+  }
+
+  .menuHp {
+    display: none;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .menuHp button {
+    flex: 1;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .menuHp button.active {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border-color: var(--green);
+  }
+
+  .menuHp button.logout-hp {
+    flex: 0 0 auto;
+    padding: 0 14px;
+    color: var(--red-text);
+    border-color: #fecaca;
+    background: #fff5f5;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .top h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .sub {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: filter 0.15s, background-color 0.15s, transform 0.1s;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .btn.green {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .btn.green:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .btn.red {
+    background: var(--red);
+    color: #fff;
+  }
+
+  .btn.red:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .btn.white {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .btn.white:hover:not(:disabled) {
+    background: var(--surface-soft);
+  }
+
+  .btn.outline-amber {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+  }
+
+  .btn.outline-amber:hover:not(:disabled) {
+    background: #fef3c7;
+  }
+
+  .btn.outline-red {
+    background: #fff5f5;
+    color: #b91c1c;
+    border-color: #fecaca;
+  }
+
+  .btn.outline-red:hover:not(:disabled) {
+    background: #fee2e2;
+  }
+
+  .btn.full {
+    width: 100%;
+  }
+
+  .alert-banner {
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid #fecaca;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .alert-banner:empty {
+    display: none;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ===== FILTER BAR ===== */
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 135px;
+  }
+
+  .filter-item.grow {
+    flex: 1 1 200px;
+  }
+
+  .filter-item label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .filters select,
+  .filters input {
+    height: 42px;
+    border: 1px solid #cfd8d2;
+    border-radius: 10px;
+    padding: 0 11px;
+    background: #fff;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+
+  .filters select:focus,
+  .filters input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+  }
+
+  .filters .btn {
+    height: 42px;
+  }
+
+  /* ===== STATISTIK ===== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .stat {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .stat-pct {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+  }
+
+  .stat-main {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .stat-main b {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .stat-main span {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .stat-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mini-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+
+  .mini-pill.izin {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+  }
+
+  .mini-pill.alfa {
+    background: var(--red-bg);
+    color: var(--red-text);
+  }
+
+  .bar {
+    height: 7px;
+    background: #eaeef0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: auto;
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .bar.blue i { background: var(--blue); }
+  .bar.orange i { background: var(--orange); }
+  .bar.purple i { background: var(--purple); }
+
+  /* ===== TABEL ===== */
+  .table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .table-head h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  .table-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .tablewrap {
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 760px;
+  }
+
+  thead th {
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #eef2ef;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: #f9fbf9;
+  }
+
+  .td-nowrap {
+    white-space: nowrap;
+  }
+
+  .td-ket {
+    max-width: 240px;
+    white-space: normal;
+    word-break: break-word;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--green-soft);
+    color: var(--green-dark);
+  }
+
+  .badge.kat {
+    background: #eef2f6;
+    color: #334155;
+  }
+
+  .badge.izin {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+  }
+
+  .badge.tanpa {
+    background: var(--red-bg);
+    color: var(--red-text);
+  }
+
+  .empty-row td {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--muted);
+  }
+
+  .print-only-header {
+    display: none;
+  }
+
+  /* ===== DIALOG MODAL ===== */
+  dialog {
+    border: 0;
+    border-radius: 16px;
+    padding: 22px;
+    width: min(92vw, 400px);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+  }
+
+  dialog::backdrop {
+    background: rgba(10, 31, 22, 0.5);
+  }
+
+  dialog h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+
+  .dialog-desc {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+
+  dialog label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  dialog select,
+  dialog input {
+    width: 100%;
+    height: 42px;
+    margin-top: 6px;
+    border: 1px solid #cfd8d2;
+    border-radius: 10px;
+    padding: 0 11px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  dialog select:focus,
+  dialog input:focus {
+    border-color: var(--green);
+  }
+
+  .barisTombol {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .barisTombol .btn {
+    flex: 1;
+  }
+
+  #pesanPin {
+    color: var(--red-text);
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 18px;
+    margin: 8px 0 0;
+  }
+
+  @media (max-width: 960px) {
+    .side { display: none; }
+    .menuHp { display: flex; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    main { padding: 14px; }
+    .top h1 { font-size: 20px; }
+    .top-actions { width: 100%; }
+    .top-actions .btn { flex: 1; }
+    .filter-item,
+    .filter-item.grow { flex: 1 1 100%; }
+    .filters .btn { width: 100%; }
+  }
+
+  @media (max-width: 420px) {
+    .stats { gap: 10px; }
+    .stat-main b { font-size: 23px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .side, .filters, .top-actions, .menuHp, dialog, .alert-banner { display: none !important; }
+    main { padding: 0; max-width: none; }
+    .card { box-shadow: none; border-color: #d1d5db; }
+    .tablewrap { overflow: visible; border: 0; }
+    table { min-width: 0; font-size: 12px; }
+    .print-only-header {
+      display: block;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #111f16;
+    }
+    .print-only-header h2 { margin: 0; font-size: 18px; }
+    .print-only-header p { margin: 2px 0 0; font-size: 12px; color: #4b5563; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LAYAR LOGIN ===== -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-head">
+      <span class="login-badge">🕌 OFFICIAL DESA</span>
+      <h1>Dasbor Absensi</h1>
+      <p>Masuk sebagai pengurus Muda-Mudi Teluk Pucung</p>
+    </div>
+
+    <div class="login-field">
+      <label for="loginUser">Username</label>
+      <input id="loginUser" type="text" autocomplete="username" placeholder="Masukkan username">
+    </div>
+
+    <div class="login-field">
+      <label for="loginPass">Password</label>
+      <div class="pass-wrap">
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password">
+        <button type="button" class="toggle-pass" id="btnTogglePass">Lihat</button>
+      </div>
+    </div>
+
+    <p class="login-error" id="loginError" role="alert"></p>
+    <button type="button" class="login-submit" id="btnLogin">Masuk Dasbor</button>
+  </div>
+</section>
+
+<!-- ===== LAYAR UTAMA DASBOR (BARU MUNCUL SETELAH LOGIN) ===== -->
+<div class="layout is-hidden" id="appLayout">
+  <aside class="side">
+    <div>
+      <div class="brand">
+        <span class="brand-pill">🕌 PANEL PENGURUS</span>
+        <div class="logo">Absensi <span>Muda-Mudi Teluk Pucung</span></div>
+      </div>
+      <nav class="menu" id="menu">
+        <button type="button" data-aksi="dashboard" class="active">📊 Dashboard</button>
+        <button type="button" data-aksi="hasilrekap">🗂️ Hasil Rekap</button>
+      </nav>
+    </div>
+    <div class="side-footer">
+      <div class="user-chip">Login sebagai: <strong id="labelUser">-</strong></div>
+      <button type="button" class="btn white full" id="btnLogoutSide">Keluar</button>
+    </div>
+  </aside>
+
+  <main>
+    <nav class="menuHp" id="menuHp">
+      <button type="button" data-aksi="dashboard" class="active">Dashboard</button>
+      <button type="button" data-aksi="hasilrekap">Hasil Rekap</button>
+      <button type="button" class="logout-hp" id="btnLogoutHp">Keluar</button>
+    </nav>
+
+    <div class="print-only-header">
+      <h2>Rekap Absensi Muda-Mudi Teluk Pucung</h2>
+      <p id="printSubtitle"></p>
+    </div>
+
+    <div class="top">
+      <div>
+        <h1 id="pageTitle">Dashboard Kehadiran</h1>
+        <p class="sub" id="syncStatus">Memuat data...</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn white" id="btnRefresh" type="button">Refresh Data</button>
+        <button class="btn outline-amber" id="btnRekap" type="button">Rekap Sekarang</button>
+        <button class="btn outline-red is-hidden" id="btnHapusArsip" type="button">Hapus Arsip</button>
+        <button class="btn red" id="btnPdf" type="button">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="alert-banner" id="errorBanner" role="alert"></div>
+
+    <section class="card filters">
+      <div class="filter-item" id="wrapBulan">
+        <label for="bulan">Bulan</label>
+        <select id="bulan"></select>
+      </div>
+      <div class="filter-item" id="wrapTahun">
+        <label for="tahun">Tahun</label>
+        <select id="tahun"></select>
+      </div>
+      <div class="filter-item is-hidden" id="wrapArsip">
+        <label for="arsip">Arsip</label>
+        <select id="arsip"></select>
+      </div>
+      <div class="filter-item">
+        <label for="kelompokFilter">Kelompok</label>
+        <select id="kelompokFilter">
+          <option value="Semua">Semua Kelompok</option>
+          <option value="Kelompok 1">Kelompok 1</option>
+          <option value="Kelompok 2">Kelompok 2</option>
+          <option value="Kelompok 3">Kelompok 3</option>
+          <option value="Kelompok 4">Kelompok 4</option>
+          <option value="Kelompok 5">Kelompok 5</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label for="kategori">Kategori</label>
+        <select id="kategori">
+          <option value="Semua Kategori">Semua Kategori</option>
+          <option value="SMP">SMP</option>
+          <option value="SMA-SMK">SMA-SMK</option>
+          <option value="Usia Mandiri">Usia Mandiri</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label for="statusFilter">Status</label>
+        <select id="statusFilter">
+          <option value="Semua">Semua Status</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Izin">Izin</option>
+          <option value="Alfa">Tanpa Keterangan / Alfa</option>
+        </select>
+      </div>
+      <div class="filter-item grow">
+        <label for="cari">Cari Nama</label>
+        <input id="cari" type="search" maxlength="60" placeholder="Ketik nama..." autocomplete="off">
+      </div>
+      <button class="btn white" id="btnReset" type="button">Reset</button>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="card" id="bagianTabel">
+      <div class="table-head">
+        <h3 id="judulTabel">Tabel Rekap Kehadiran</h3>
+        <span class="table-meta" id="info"></span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Nama</th>
+              <th>Kelompok</th>
+              <th>Kategori</th>
+              <th>Status</th>
+              <th>Keterangan</th>
+              <th>Tanggal &amp; Jam</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="kotakPdf">
+  <h3>Download PDF</h3>
+  <div class="dialog-desc">Pilih data rekap yang mau di-download sebagai PDF.</div>
+  <label for="pilihanPdf">Sumber Data
+    <select id="pilihanPdf"></select>
+  </label>
+  <div class="barisTombol">
+    <button class="btn white" id="btnBatalPdf" type="button">Batal</button>
+    <button class="btn red" id="btnJadiPdf" type="button">Download</button>
+  </div>
+</dialog>
+
+<dialog id="kotakPin">
+  <h3 id="pinJudul">Rekap Sekarang</h3>
+  <div class="dialog-desc" id="pinDesc">Data aktif akan dipindah ke sheet arsip dan dashboard dikosongkan. Masukkan PIN pengurus untuk melanjutkan.</div>
+  <label for="inputPin">PIN Pengurus
+    <input id="inputPin" type="password" autocomplete="off" placeholder="Masukkan PIN">
+  </label>
+  <p id="pesanPin" role="alert"></p>
+  <div class="barisTombol">
+    <button class="btn white" id="btnBatalPin" type="button">Batal</button>
+    <button class="btn green" id="btnJadiRekap" type="button">Rekap</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbyi05BZC9pUEgO6lXjs0rnoxQqd1tdZDSXmdoZKXNgF2mYAXa1TfyN2NxDpnIhjpK3q/exec";
+const SESSION_TOKEN_KEY = "dasbor_tp_token";
+const SESSION_USER_KEY = "dasbor_tp_user";
+const KATEGORI_VALID = ["SMP", "SMA-SMK", "Usia Mandiri"];
+const STATUS_VALID = ["Hadir", "Izin", "Sakit", "Alfa", "Tanpa Keterangan"];
+
+let semuaData = [];
+let sedangMemuat = false;
+let sessionToken = sessionStorage.getItem(SESSION_TOKEN_KEY) || "";
+let sessionUser = sessionStorage.getItem(SESSION_USER_KEY) || "";
+let modeHasilRekap = false;
+let modeSemuaArsip = false;
+let statePrintAwal = null;
+
+const el = (id) => document.getElementById(id);
+const loginScreen = el("loginScreen");
+const appLayout = el("appLayout");
+const loginUserEl = el("loginUser");
+const loginPassEl = el("loginPass");
+const loginErrorEl = el("loginError");
+const btnLogin = el("btnLogin");
+
+const bulanEl = el("bulan");
+const tahunEl = el("tahun");
+const arsipEl = el("arsip");
+const kelompokFilterEl = el("kelompokFilter");
+const kategoriEl = el("kategori");
+const statusFilterEl = el("statusFilter");
+const cariEl = el("cari");
+const errorBanner = el("errorBanner");
+const syncStatus = el("syncStatus");
+
+const namaBulan = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+];
+const now = new Date();
+
+function buatOption(select, teks, nilai, terpilih) {
+  const o = document.createElement("option");
+  o.textContent = teks;
+  o.value = String(nilai);
+  o.selected = !!terpilih;
+  select.appendChild(o);
+}
+
+namaBulan.forEach((b, i) => buatOption(bulanEl, b, i, i === now.getMonth()));
+for (let y = now.getFullYear() - 2; y <= now.getFullYear() + 1; y++) {
+  buatOption(tahunEl, y, y, y === now.getFullYear());
+}
+
+function urlValid(u) {
+  try {
+    const x = new URL(u);
+    return x.protocol === "https:" && x.hostname === "script.google.com" && x.pathname.endsWith("/exec");
+  } catch {
+    return false;
+  }
+}
+
+function teksAman(v, maks = 80) {
+  return String(v ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maks);
+}
+
+function parseTanggalID(v) {
+  const m = String(v || "").match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+  if (!m) return null;
+  return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0));
+}
+
+function bersihkanData(raw) {
+  if (!Array.isArray(raw)) return null;
+  return raw.slice(0, 5000).map((r) => {
+    if (!Array.isArray(r)) return null;
+    const d = parseTanggalID(r[6]);
+    let kategori = teksAman(r[2], 30);
+    if (kategori === "SMA/SMK") kategori = "SMA-SMK";
+    const status = teksAman(r[4], 25);
+    if (!d || isNaN(d) || !KATEGORI_VALID.includes(kategori)) return null;
+    return {
+      nama: teksAman(r[0]) || "-",
+      kelompok: teksAman(r[1], 30) || "-",
+      tanggal: d,
+      jam: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"),
+      kategori,
+      status: STATUS_VALID.includes(status) ? status : "Tanpa Keterangan",
+      keterangan: teksAman(r[5], 100) || "-",
+      sumber: teksAman(r[7], 60) || "Belum Direkap"
+    };
+  }).filter(Boolean);
+}
+
+function tampilkanLayarLogin(pesanErr = "") {
+  sessionToken = "";
+  sessionUser = "";
+  semuaData = [];
+  sessionStorage.removeItem(SESSION_TOKEN_KEY);
+  sessionStorage.removeItem(SESSION_USER_KEY);
+  appLayout.classList.add("is-hidden");
+  loginScreen.classList.remove("is-hidden");
+  loginErrorEl.textContent = pesanErr;
+  loginPassEl.value = "";
+  loginUserEl.focus();
+}
+
+function tampilkanDashboard() {
+  loginScreen.classList.add("is-hidden");
+  appLayout.classList.remove("is-hidden");
+  el("labelUser").textContent = sessionUser || "Admin";
+  loadData();
+}
+
+async function postApi(payload) {
+  const res = await fetch(URL_APPS_SCRIPT, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    cache: "no-store"
+  });
+  const teks = await res.text();
+  return JSON.parse(teks);
+}
+
+async function prosesLogin() {
+  const user = teksAman(loginUserEl.value, 50);
+  const pass = String(loginPassEl.value || "");
+  if (!user || !pass) {
+    loginErrorEl.textContent = "Username dan password wajib diisi.";
+    return;
+  }
+
+  btnLogin.disabled = true;
+  btnLogin.textContent = "Memeriksa...";
+  loginErrorEl.textContent = "";
+
+  try {
+    const hasil = await postApi({ mode: "login", user, pass });
+    if (hasil && hasil.status === "ok" && hasil.token) {
+      sessionToken = hasil.token;
+      sessionUser = hasil.user || user;
+      sessionStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
+      sessionStorage.setItem(SESSION_USER_KEY, sessionUser);
+      tampilkanDashboard();
+    } else {
+      loginErrorEl.textContent = (hasil && hasil.message) || "Username atau password salah.";
+    }
+  } catch {
+    loginErrorEl.textContent = "Gagal terhubung ke server. Coba lagi.";
+  } finally {
+    btnLogin.disabled = false;
+    btnLogin.textContent = "Masuk Dasbor";
+  }
+}
+
+async function prosesLogout() {
+  const tokenLama = sessionToken;
+  tampilkanLayarLogin("");
+  if (tokenLama) {
+    try {
+      await postApi({ mode: "logout", token: tokenLama });
+    } catch {
+      // Sesi lokal sudah dibersihkan
+    }
+  }
+}
+
+el("btnTogglePass").addEventListener("click", () => {
+  const isPass = loginPassEl.type === "password";
+  loginPassEl.type = isPass ? "text" : "password";
+  el("btnTogglePass").textContent = isPass ? "Tutup" : "Lihat";
+});
+btnLogin.addEventListener("click", prosesLogin);
+[loginUserEl, loginPassEl].forEach((inp) => {
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") prosesLogin();
+  });
+});
+el("btnLogoutSide").addEventListener("click", prosesLogout);
+el("btnLogoutHp").addEventListener("click", prosesLogout);
+
+async function loadData() {
+  if (!sessionToken || sedangMemuat || !urlValid(URL_APPS_SCRIPT)) return;
+  sedangMemuat = true;
+  const btnRefresh = el("btnRefresh");
+  btnRefresh.disabled = true;
+  btnRefresh.textContent = "Memuat...";
+  errorBanner.textContent = "";
+
+  try {
+    let json = await postApi({ mode: "getDataRekap", token: sessionToken });
+
+    if (json && json.status === "unauthorized") {
+      tampilkanLayarLogin("Sesi login berakhir. Silakan masuk ulang.");
+      return;
+    }
+
+    let bersih = bersihkanData(json);
+    if (!bersih) {
+      json = await postApi({ mode: "getData", token: sessionToken });
+      if (json && json.status === "unauthorized") {
+        tampilkanLayarLogin("Sesi login berakhir. Silakan masuk ulang.");
+        return;
+      }
+      bersih = bersihkanData(json);
+    }
+
+    if (bersih) {
+      semuaData = bersih;
+      isiPilihanArsip();
+      syncFilterVisibility();
+      syncStatus.textContent =
+        "Terakhir diperbarui: " + new Date().toLocaleTimeString("id-ID") + " (" + bersih.length + " total baris)";
+    } else {
+      errorBanner.textContent = "Format data dari server tidak sesuai. Pastikan Code.gs versi terbaru sudah di-deploy.";
+    }
+  } catch {
+    errorBanner.textContent = "Gagal mengambil data dari server. Periksa koneksi internet lalu tekan Refresh Data.";
+  } finally {
+    sedangMemuat = false;
+    btnRefresh.disabled = false;
+    btnRefresh.textContent = "Refresh Data";
+  }
+
+  render();
+}
+
+function sel(teks, className = "") {
+  const td = document.createElement("td");
+  if (className) td.className = className;
+  td.textContent = teks;
+  return td;
+}
+
+function syncFilterVisibility() {
+  el("wrapBulan").classList.toggle("is-hidden", modeHasilRekap);
+  el("wrapTahun").classList.toggle("is-hidden", modeHasilRekap);
+  el("wrapArsip").classList.toggle("is-hidden", !modeHasilRekap);
+  const bisaHapusArsip = modeHasilRekap && !modeSemuaArsip && Boolean(arsipEl.value);
+  el("btnHapusArsip").classList.toggle("is-hidden", !bisaHapusArsip);
+}
+
+function render() {
+  const b = Number(bulanEl.value);
+  const y = Number(tahunEl.value);
+  const kel = kelompokFilterEl.value;
+  const kat = kategoriEl.value;
+  const st = statusFilterEl.value;
+  const q = teksAman(cariEl.value, 60).toLowerCase();
+
+  const data = semuaData.filter((x) => {
+    const cocokSumber = modeSemuaArsip
+      ? x.sumber !== "Belum Direkap"
+      : modeHasilRekap
+        ? x.sumber === arsipEl.value
+        : x.sumber === "Belum Direkap" && x.tanggal.getMonth() === b && x.tanggal.getFullYear() === y;
+
+    if (!cocokSumber) return false;
+    if (kel !== "Semua" && x.kelompok !== kel) return false;
+    if (kat !== "Semua Kategori" && x.kategori !== kat) return false;
+    if (st === "Hadir" && x.status !== "Hadir") return false;
+    if (st === "Izin" && x.status !== "Izin" && x.status !== "Sakit") return false;
+    if (st === "Alfa" && x.status !== "Alfa" && x.status !== "Tanpa Keterangan") return false;
+    if (q && !x.nama.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  data.sort((a, b2) => b2.tanggal - a.tanggal);
+
+  const stats = el("stats");
+  stats.replaceChildren();
+  const kartu = [
+    ["Total Keseluruhan", data, ""],
+    ...KATEGORI_VALID.map((item, i) => [item, data.filter((x) => x.kategori === item), ["blue", "orange", "purple"][i]])
+  ];
+
+  kartu.forEach(([judul, isi, warna]) => {
+    const hadir = isi.filter((x) => x.status === "Hadir").length;
+    const izin = isi.filter((x) => x.status === "Izin" || x.status === "Sakit").length;
+    const alfa = isi.filter((x) => x.status === "Alfa" || x.status === "Tanpa Keterangan").length;
+    const persen = isi.length ? Math.round((hadir / isi.length) * 100) : 0;
+
+    const card = document.createElement("div");
+    card.className = "card stat";
+
+    const top = document.createElement("div");
+    top.className = "stat-top";
+    const title = document.createElement("span");
+    title.className = "stat-title";
+    title.textContent = judul;
+    const pct = document.createElement("span");
+    pct.className = "stat-pct";
+    pct.textContent = persen + "% hadir";
+    top.append(title, pct);
+
+    const mainRow = document.createElement("div");
+    mainRow.className = "stat-main";
+    const bEl = document.createElement("b");
+    bEl.textContent = String(hadir);
+    const lblEl = document.createElement("span");
+    lblEl.textContent = "hadir dari " + isi.length;
+    mainRow.append(bEl, lblEl);
+
+    const pills = document.createElement("div");
+    pills.className = "stat-pills";
+    const pillIzin = document.createElement("span");
+    pillIzin.className = "mini-pill izin";
+    pillIzin.textContent = izin + " izin";
+    const pillAlfa = document.createElement("span");
+    pillAlfa.className = "mini-pill alfa";
+    pillAlfa.textContent = alfa + " alfa";
+    pills.append(pillIzin, pillAlfa);
+
+    const bar = document.createElement("div");
+    bar.className = "bar " + warna;
+    const isiBar = document.createElement("i");
+    isiBar.style.width = persen + "%";
+    bar.appendChild(isiBar);
+
+    card.append(top, mainRow, pills, bar);
+    stats.appendChild(card);
+  });
+
+  if (modeSemuaArsip) {
+    el("judulTabel").textContent = "Hasil Rekap Semua Arsip";
+  } else if (modeHasilRekap) {
+    el("judulTabel").textContent = "Hasil Rekap " + (arsipEl.value || "");
+  } else {
+    el("judulTabel").textContent = "Tabel Rekap Kehadiran (" + namaBulan[b] + " " + y + ")";
+  }
+  el("printSubtitle").textContent = el("judulTabel").textContent + " • Dicetak " + new Date().toLocaleDateString("id-ID");
+
+  const tbody = el("tbody");
+  tbody.replaceChildren();
+  if (!data.length) {
+    const tr = document.createElement("tr");
+    tr.className = "empty-row";
+    const td = sel("Belum ada data yang sesuai dengan filter.");
+    td.colSpan = 7;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+
+  data.forEach((x, i) => {
+    const tr = document.createElement("tr");
+    tr.appendChild(sel(String(i + 1), "td-nowrap"));
+    tr.appendChild(sel(x.nama, "td-nowrap"));
+    tr.appendChild(sel(x.kelompok, "td-nowrap"));
+
+    const tdKat = document.createElement("td");
+    const badgeKat = document.createElement("span");
+    badgeKat.className = "badge kat";
+    badgeKat.textContent = x.kategori;
+    tdKat.appendChild(badgeKat);
+    tr.appendChild(tdKat);
+
+    const tdStatus = document.createElement("td");
+    const bStatus = document.createElement("span");
+    bStatus.className = "badge";
+    if (x.status === "Izin" || x.status === "Sakit") bStatus.className = "badge izin";
+    if (x.status === "Tanpa Keterangan" || x.status === "Alfa") bStatus.className = "badge tanpa";
+    bStatus.textContent = x.status;
+    tdStatus.appendChild(bStatus);
+    tr.appendChild(tdStatus);
+
+    tr.appendChild(sel(x.status === "Izin" || x.status === "Sakit" ? x.keterangan : "-", "td-ket"));
+    tr.appendChild(sel(
+      x.tanggal.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) + " • " + x.jam,
+      "td-nowrap"
+    ));
+
+    tbody.appendChild(tr);
+  });
+
+  const pertemuan = new Set(data.map((x) => x.tanggal.toDateString())).size;
+  el("info").textContent = data.length + " data • " + pertemuan + " pertemuan";
+}
+
+function pindahMenu(aksi) {
+  document.querySelectorAll("#menu button, #menuHp button[data-aksi]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.aksi === aksi);
+  });
+  modeHasilRekap = aksi === "hasilrekap";
+  modeSemuaArsip = false;
+  el("pageTitle").textContent = modeHasilRekap ? "Hasil Rekap Arsip" : "Dashboard Kehadiran";
+  syncFilterVisibility();
+  if (aksi === "dashboard") {
+    bulanEl.value = String(now.getMonth());
+    tahunEl.value = String(now.getFullYear());
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+
+[el("menu"), el("menuHp")].forEach((menu) => {
+  menu.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-aksi]");
+    if (btn) pindahMenu(btn.dataset.aksi);
+  });
+});
+
+el("btnRefresh").addEventListener("click", loadData);
+[bulanEl, tahunEl, arsipEl, kelompokFilterEl, kategoriEl, statusFilterEl].forEach((s) => {
+  s.addEventListener("change", render);
+});
+cariEl.addEventListener("input", render);
+el("btnReset").addEventListener("click", () => {
+  bulanEl.value = String(now.getMonth());
+  tahunEl.value = String(now.getFullYear());
+  kelompokFilterEl.value = "Semua";
+  kategoriEl.value = "Semua Kategori";
+  statusFilterEl.value = "Semua";
+  cariEl.value = "";
+  render();
+});
+
+function isiPilihanArsip() {
+  const daftar = [...new Set(semuaData.map((x) => x.sumber).filter((s) => s !== "Belum Direkap"))];
+  const sebelumnya = arsipEl.value;
+  arsipEl.replaceChildren();
+  daftar.forEach((s) => buatOption(arsipEl, s, s, s === sebelumnya));
+  if (!daftar.includes(arsipEl.value) && daftar.length) {
+    arsipEl.value = daftar[daftar.length - 1];
+  }
+}
+
+/* ===== DOWNLOAD PDF ===== */
+const kotakPdf = el("kotakPdf");
+const pilihanPdf = el("pilihanPdf");
+
+el("btnPdf").addEventListener("click", () => {
+  const daftarArsip = [...new Set(semuaData.map((x) => x.sumber).filter((s) => s !== "Belum Direkap"))];
+  pilihanPdf.replaceChildren();
+  buatOption(pilihanPdf, "Dashboard (data aktif sekarang)", "__DASHBOARD__", !modeHasilRekap);
+  daftarArsip.forEach((s) => buatOption(pilihanPdf, "Hasil Rekap " + s, s, modeHasilRekap && arsipEl.value === s));
+  if (daftarArsip.length > 1) {
+    buatOption(pilihanPdf, "Hasil Rekap Semua Arsip", "__SEMUA__", false);
+  }
+  kotakPdf.showModal();
+});
+
+el("btnBatalPdf").addEventListener("click", () => kotakPdf.close());
+
+el("btnJadiPdf").addEventListener("click", () => {
+  const pilihan = pilihanPdf.value;
+  kotakPdf.close();
+
+  statePrintAwal = {
+    modeHasilRekap,
+    arsip: arsipEl.value,
+    title: document.title
+  };
+
+  if (pilihan === "__DASHBOARD__") {
+    modeHasilRekap = false;
+    modeSemuaArsip = false;
+  } else if (pilihan === "__SEMUA__") {
+    modeHasilRekap = false;
+    modeSemuaArsip = true;
+  } else {
+    modeHasilRekap = true;
+    modeSemuaArsip = false;
+    arsipEl.value = pilihan;
+  }
+
+  syncFilterVisibility();
+  render();
+
+  document.title = pilihan === "__DASHBOARD__"
+    ? "Absensi Dashboard"
+    : pilihan === "__SEMUA__"
+      ? "Absensi Semua Arsip"
+      : "Absensi " + pilihan;
+
+  window.print();
+});
+
+window.addEventListener("afterprint", () => {
+  if (!statePrintAwal) return;
+  document.title = statePrintAwal.title;
+  modeHasilRekap = statePrintAwal.modeHasilRekap;
+  modeSemuaArsip = false;
+  arsipEl.value = statePrintAwal.arsip;
+  statePrintAwal = null;
+  syncFilterVisibility();
+  render();
+});
+
+/* ===== REKAP SEKARANG & HAPUS ARSIP PAKE PIN ===== */
+const kotakPin = el("kotakPin");
+const pinJudul = el("pinJudul");
+const pinDesc = el("pinDesc");
+const inputPin = el("inputPin");
+const pesanPin = el("pesanPin");
+const btnJadiRekap = el("btnJadiRekap");
+let aksiPinAktif = "rekapWeb";
+let targetArsipHapus = "";
+
+function bukaDialogPin(mode, arsipNama = "") {
+  aksiPinAktif = mode;
+  targetArsipHapus = arsipNama;
+  inputPin.value = "";
+  pesanPin.textContent = "";
+
+  if (mode === "hapusArsip") {
+    pinJudul.textContent = "Hapus Arsip";
+    pinDesc.textContent = 'Arsip "' + arsipNama + '" akan dihapus permanen dari Google Sheet. Masukkan PIN pengurus untuk konfirmasi.';
+    btnJadiRekap.className = "btn red";
+    btnJadiRekap.textContent = "Hapus Arsip";
+  } else {
+    pinJudul.textContent = "Rekap Sekarang";
+    pinDesc.textContent = "Data aktif akan dipindah ke sheet arsip dan dashboard dikosongkan. Masukkan PIN pengurus untuk melanjutkan.";
+    btnJadiRekap.className = "btn green";
+    btnJadiRekap.textContent = "Rekap";
+  }
+
+  kotakPin.showModal();
+  inputPin.focus();
+}
+
+el("btnRekap").addEventListener("click", () => bukaDialogPin("rekapWeb"));
+el("btnHapusArsip").addEventListener("click", () => {
+  if (!arsipEl.value) return;
+  bukaDialogPin("hapusArsip", arsipEl.value);
+});
+el("btnBatalPin").addEventListener("click", () => kotakPin.close());
+inputPin.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") btnJadiRekap.click();
+});
+
+btnJadiRekap.addEventListener("click", async () => {
+  const pin = inputPin.value.trim();
+  if (!pin) {
+    pesanPin.textContent = "PIN-nya diisi dulu.";
+    return;
+  }
+
+  const labelAwal = aksiPinAktif === "hapusArsip" ? "Hapus Arsip" : "Rekap";
+  btnJadiRekap.disabled = true;
+  btnJadiRekap.textContent = aksiPinAktif === "hapusArsip" ? "Menghapus..." : "Merekap...";
+  pesanPin.textContent = "";
+
+  try {
+    const payload = aksiPinAktif === "hapusArsip"
+      ? { mode: "hapusArsip", pin, arsip: targetArsipHapus, token: sessionToken }
+      : { mode: "rekapWeb", pin, token: sessionToken };
+
+    const hasil = await postApi(payload);
+    if (hasil.status === "unauthorized") {
+      kotakPin.close();
+      tampilkanLayarLogin("Sesi login berakhir. Silakan masuk ulang.");
+      return;
+    }
+    if (hasil.status !== "ok") {
+      pesanPin.textContent = hasil.message || "Aksi gagal, coba lagi.";
+      return;
+    }
+    kotakPin.close();
+    alert("✅ " + (hasil.message || "Berhasil."));
+    if (aksiPinAktif === "rekapWeb") {
+      pindahMenu("dashboard");
+    }
+    await loadData();
+  } catch {
+    pesanPin.textContent = "Gagal terhubung ke server. Periksa internet lalu coba lagi.";
+  } finally {
+    btnJadiRekap.disabled = false;
+    btnJadiRekap.textContent = labelAwal;
+  }
+});
+
+/* ===== INISIALISASI ===== */
+if (sessionToken) {
+  tampilkanDashboard();
+} else { 
+  tampilkanLayarLogin("");
+}
+
+setInterval(() => {
+  if (sessionToken && !document.hidden) loadData();
+}, 45000);
+
+document.addEventListener("visibilitychange", () => {
+  if (sessionToken && !document.hidden) loadData();
+});
+</script>
+</body>
+</html>
